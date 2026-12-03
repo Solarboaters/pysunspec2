@@ -275,6 +275,9 @@ class SunSpecModbusClientDevice(device.Device):
 
             mid = 0
             while model_id != mb.SUNS_END_MODEL_ID:
+                # A non-terminal model needs both an ID and a length register.
+                if addr == 0xffff:
+                    break
                 # read model and model len separately due to some devices not supplying
                 # count for the end model id
                 model_len_data = self.read(addr + 1, 1)
